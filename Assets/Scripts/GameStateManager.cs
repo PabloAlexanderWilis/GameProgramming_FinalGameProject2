@@ -54,9 +54,32 @@ public class GameStateManager : MonoBehaviour
 
     public void ChangeToPlaying()
     {
+        var coinManager = FindObjectOfType<CoinManager>();
+        if (coinManager != null)
+        {
+            coinManager.ResetCoins();
+        }
+
+        var scoreManager = FindObjectOfType<ScoreManager>();
+        if (scoreManager != null)
+        {
+            scoreManager.ResetScore();
+        }
+
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            var rb = player.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+            player.transform.position = new Vector3(0, 3, 0);
+        }
+
         ChangeState(GameState.Playing);
     }
-
     public void ChangeToPause()
     {
         ChangeState(GameState.Pause);

@@ -14,7 +14,6 @@ public class CoinManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject); // Keep this if managers need to persist
         }
         else
         {
@@ -28,20 +27,10 @@ public class CoinManager : MonoBehaviour
         Debug.Log("Coin: " + totalCoins);
         TxtCoin.text = totalCoins.ToString();
     }
-
-    // Enhanced reset method
     public void ResetCoins()
     {
         totalCoins = 0;
-        if (TxtCoin != null)
-        {
-            TxtCoin.text = "0";
-        }
+        TxtCoin.text = "0";
     }
 
-    // Method to force reset everything
-    public void ForceReset()
-    {
-        ResetCoins();
-    }
 }
